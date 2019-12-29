@@ -16,3 +16,15 @@ Once a UE issues a request for the virtual IP address of a local MEC application
 This approach allows minimizing the changes to the MNO’s existing infrastructure where our proposal can be seamlessly deployed between RAN and EPC as long as access to the S1AP and the S1 interfaces is provided. Re-provisioning of MME pools is also avoided by intercepting relevant UE attachment, detachment, and mobility events using an S1AP Monitor module. This essentially translates into the ability to dynamically track the mapping between UEs and their downstream/upstream TEIDs for multiple bearers. This information is then used by the vGTP module to reconstruct the GTP tunnel between MEC hosts and eNodeB/gNodeB. 
 
 # How to use
+
+This guide assumes you want to deploy the entire platform (including eNodeBs, EPC, the 5G-EmPOWER SD-RAN Controller, and the LightEdge MEC Platform on a Kubernetes cluster.
+
+# Hardware Pre-requisite
+
+# Software Pre-requisite
+
+# Pre-configuring the Kubernetes Cluster
+
+# One-click deployment
+
+# Deploying a simple nginx MEC Application

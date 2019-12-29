@@ -19,12 +19,12 @@ This approach allows minimizing the changes to the MNO’s existing infrastructu
 
 This guide assumes you want to deploy the entire platform (including eNodeBs, EPC, the 5G-EmPOWER SD-RAN Controller, and the LightEdge MEC Platform on a Kubernetes cluster.
 
-# Hardware Pre-requisite
+## Hardware Pre-requisite
 
-# Software Pre-requisite
+## Software Pre-requisite
 
-# Pre-configuring the Kubernetes Cluster
+## Pre-configuring the Kubernetes Cluster
 
-# One-click deployment
+## One-click deployment
 
-# Deploying a simple nginx MEC Application
+## Deploying an nginx MEC Application

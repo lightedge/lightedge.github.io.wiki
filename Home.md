@@ -5,7 +5,7 @@ LightEdge is a standard-compliant implementation of the ETSI MEC Architecture.
 
 # System Architecture
 
-The figure below sketches the LightEdge system architecture. 
+The figure below sketches the LightEdge system architecture. Notice how as of now, the MEC Platform Manager and the MEC Orchestrator are not yet available. The use of the [5G-EmPOWER SD-RAN Controller](http://5g-empower.io/) is optional.
 
 ![LightEdge Architecture](https://raw.githubusercontent.com/wiki/lightedge/lightedge.github.io/figures/arch.png)
 

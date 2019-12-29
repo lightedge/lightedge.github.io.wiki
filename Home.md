@@ -27,5 +27,15 @@ This guide assumes you want to deploy the entire platform (including eNodeBs, EP
 
 ## One-click deployment
 
-# Deploying an nginx MEC Application
+# Deploying an Nginx MEC Application
+
+* Describe how to deploy the app
+* Describe how to use the UPF service GUI
+* Show how to see the latency improvement
+
+# MQTT Broker
+
+* Describe why this is needed
+* Show how to access the messages published by the UPF Service
+* Show the Sample MQTTSubscriberService application and its GUI
 

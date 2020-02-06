@@ -21,6 +21,6 @@ To get a list of all the cluster node names run:
 kubectl get nodes
 ```
 
-##Simple persistency
+## Simple persistency
 
 The extended sample descriptor shows how persistency has been added by relying on a Persistent Volume Claim (PVC) called "cloud-pvc" that is already bounded on a Persistent Volume (PV) in the cluster. There is a simpler approach that does not require the creation and configuration of these objects. In [this section of the official Kubernetes documentation](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath), the "hostpath" volumes are reported and explained also with an example.

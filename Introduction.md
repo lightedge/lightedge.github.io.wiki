@@ -25,26 +25,26 @@ This guide assumes you want to deploy the entire platform (including eNodeBs, EP
 
 ## Hardware Pre-requisites
 
-In principle, the whole deployment could be performed on a single-node Kubernetes cluster with an USRP board attached, however it is not the recommended approach, consequently it is out of the scope of this guide.
+In principle, the whole deployment could be performed on a single-node Kubernetes cluster with a USRP board attached, however, it is not the recommended approach, consequently it is out of the scope of this guide.
 
-The Kubernetes cluster considered for this deployment is composed by three nodes:
+The Kubernetes cluster considered for this deployment is composed of three nodes:
 - Master: the node which contains the Kubernetes control plane
 - Cloud: the node where the entire platform will be deployed (except for the eNB)
-- BaseStation: the node with an USRP board which hosts the eNB
+- BaseStation: the node with a USRP board that hosts the eNB
 
-This configuration has been tested in a lab where each of these nodes is powered by an x86-64 CPU based Intel NUC7I7BNH. At the moment, the LightEdge docker images are only available for this architecture.
-From the networking perspective there are not particular requirements: a regular switch has been used for providing connectivity among the nodes
+This configuration has been tested in a lab where each of these nodes is powered by an x86-64 CPU-based Intel NUC7I7BNH. At the moment, the LightEdge docker images are only available for this architecture.
+From the networking perspective, there are no particular requirements: a regular switch has been used for providing connectivity among the nodes
 
 ## Software Pre-requisites
 
-In this demo, Ubuntu 18.04 has been used as operating system for all the nodes, the Kubernetes cluster is at the 1.14 version and Flannel has been used as CNI.
+In this demo, Ubuntu 18.04 has been used as the operating system for all the nodes, the Kubernetes cluster is at the 1.14 version and Flannel has been used as CNI.
 
 In principle, there should not be any problems in running LightEdge on different OSs / cluster versions / CNIs
 
 The only pre-requisites are:
 - The IPSec stack installed on the "Cloud" and "BaseStation" nodes:
 
-     For tunnelling the S1AP and GTP-U traffic, IPSec in tunnel mode is used, [these](https://wiki.strongswan.org/projects/strongswan/wiki/KernelModules) are the modules that must be loaded in the kernel. In general, installing Strongswan is enough
+     For tunneling the S1AP and GTP-U traffic, IPSec in tunnel mode is used, [these](https://wiki.strongswan.org/projects/strongswan/wiki/KernelModules) are the modules that must be loaded in the kernel. In general, installing Strongswan is enough
 
 - Disable Apparmor (if present):
    
@@ -68,16 +68,16 @@ In order to generalize the node names in the cluster, the Kubernetes node labeli
 
    ```kubectl label nodes <your-node-name> alias=vbs1```
    
- There are no requirements on where the pods are scheduled, these can span across multiples nodes, however in this example we aim at having the solely eNB pod on the BaseStation node and all the other pods in the Cloud node.
+There are no requirements on where the pods are scheduled, these can span across multiples nodes, however, in this example we aim at having the solely eNB pod on the BaseStation node and all the other pods in the Cloud node.
  
- Some LightEdge components rely on database for storing data: e.g. the EPC sim users, the UPF Manager configuration... each one of these pods comprises a MongoDB container. By default, once the LightEdge deployment is deleted, the data stored on the MongoDB databases is lost. In order to add [persistency](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), please refer to the official documentation and choose a solution; alternatively, the Tips page provides instructions for a very simple configuration for storing data on the hosting node  
+Some LightEdge components rely on a database for storing data: e.g. the EPC sim users, the UPF Manager configuration... each one of these pods comprises a MongoDB container. By default, once the LightEdge deployment is deleted, the data stored on the MongoDB database is lost. In order to add [persistency](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), please refer to the official documentation and choose a solution; alternatively, the Tips page provides instructions for a very simple configuration for storing data on the hosting node  
 
 ## One-click deployment
 
-At the moment, two example descriptors are provided in the [k8s repository](https://github.com/lightedge/k8s): a minimal and an extended one; the first is meant to be used in the beginning for checking whether the cluster is healthy, the hardware equipment is functional / supported (especially for the eNBs)... while the second should be tested once some know-how has already been acquired.
-The minimal descriptor, as the name suggests, lacks of several features, including:
-- IPSec, thus the UPF, UPF Load Balancer and UPF Agent
+At the moment, two example descriptors are provided in the [k8s repository](https://github.com/lightedge/k8s): a minimal and an extended one; the first is meant to be used in the beginning for checking whether the cluster is healthy, the hardware equipment is functional/supported (especially for the eNBs)... while the second should be tested once some know-how has already been acquired.
+The minimal descriptor, as the name suggests, lacks several features, including:
+- IPSec, thus the UPF, UPF Load Balancer, and UPF Agent
 - Persistent storage, in any form
-- Some parameters provided to pods in order to customize and add feature / improvements to the deployment
+- Some parameters provided to pods in order to customize and add feature/improvements to the deployment
 
-Once the minimal descriptor has been successfully instantiated, and an UE has managed to connect and reaches the lab network / the Internet, it is possible to move to the extended descriptor.
+Once the minimal descriptor has been successfully instantiated, and a UE has managed to connect and reach the lab network / the Internet, it is possible to move to the extended descriptor.

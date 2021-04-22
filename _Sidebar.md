@@ -4,5 +4,7 @@
 * [Introduction](Introduction)
 
 **Bump in the Wire**
-* [Introduction](Introduction)
 * [eNB](eNB)
+* [EPC](EPC)
+* [UPF](UPF)
+* [Tips](Tips)

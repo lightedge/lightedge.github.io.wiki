@@ -3,11 +3,11 @@
 2. [System Architecture](#arch)
 3. [Deploying LightEdge](#deploy)
 
-## <a name="introduction"/> Introduction
+# <a name="introduction"/> Introduction
 
 LightEdge is a standard-compliant implementation of the ETSI MEC Architecture.
 
-## <a name="arch"/> System Architecture
+# <a name="arch"/> System Architecture
 
 The figure below sketches the LightEdge system architecture. Notice how as of now, the MEC Platform Manager and the MEC Orchestrator are not yet available. The use of the [5G-EmPOWER SD-RAN Controller](http://5g-empower.io/) is optional.
 
@@ -19,11 +19,11 @@ Once a UE issues a request for the virtual IP address of a local MEC application
 
 This approach allows minimizing the changes to the MNO’s existing infrastructure where our proposal can be seamlessly deployed between RAN and EPC as long as access to the S1AP and the S1 interfaces is provided. Re-provisioning of MME pools is also avoided by intercepting relevant UE attachment, detachment, and mobility events using an S1AP Monitor module. This essentially translates into the ability to dynamically track the mapping between UEs and their downstream/upstream TEIDs for multiple bearers. This information is then used by the vGTP module to reconstruct the GTP tunnel between MEC hosts and eNodeB/gNodeB. 
 
-## <a name="deploy"/> Deploying LightEdge
+# <a name="deploy"/> Deploying LightEdge
 
 This guide assumes you want to deploy the entire platform (including eNodeBs, EPC, the 5G-EmPOWER SD-RAN Controller, and the LightEdge MEC Platform on a healthy Kubernetes cluster.
 
-### Hardware Pre-requisites
+## Hardware Pre-requisites
 
 In principle, the whole deployment could be performed on a single-node Kubernetes cluster with an USRP board attached, however it is not the recommended approach, consequently it is out of the scope of this guide.
 
@@ -35,7 +35,7 @@ The Kubernetes cluster considered for this deployment is composed by three nodes
 This configuration has been tested in a lab where each of these nodes is powered by an x86-64 CPU based Intel NUC7I7BNH. At the moment, the LightEdge docker images are only available for this architecture.
 From the networking perspective there are not particular requirements: a regular switch has been used for providing connectivity among the nodes
 
-### Software Pre-requisites
+## Software Pre-requisites
 
 In this demo, Ubuntu 18.04 has been used as operating system for all the nodes, the Kubernetes cluster is at the 1.14 version and Flannel has been used as CNI.
 
@@ -54,7 +54,7 @@ The only pre-requisites are:
    sudo systemctl disable apparmor
    ```
 
-### Pre-configuring the Kubernetes Cluster
+## Pre-configuring the Kubernetes Cluster
 
 Note: these steps are not mandatory, please check the Tips page for more information
 
@@ -72,7 +72,7 @@ In order to generalize the node names in the cluster, the Kubernetes node labeli
  
  Some LightEdge components rely on database for storing data: e.g. the EPC sim users, the UPF Manager configuration... each one of these pods comprises a MongoDB container. By default, once the LightEdge deployment is deleted, the data stored on the MongoDB databases is lost. In order to add [persistency](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), please refer to the official documentation and choose a solution; alternatively, the Tips page provides instructions for a very simple configuration for storing data on the hosting node  
 
-### One-click deployment
+## One-click deployment
 
 At the moment, two example descriptors are provided in the [k8s repository](https://github.com/lightedge/k8s): a minimal and an extended one; the first is meant to be used in the beginning for checking whether the cluster is healthy, the hardware equipment is functional / supported (especially for the eNBs)... while the second should be tested once some know-how has already been acquired.
 The minimal descriptor, as the name suggests, lacks of several features, including:

@@ -70,23 +70,10 @@ In order to generalize the node names in the cluster, the Kubernetes node labeli
 
 ## One-click deployment
 
-At the moment, two sample descriptors are provided in the [k8s repository](https://github.com/lightedge/k8s): a minimal and an extended one; the first is meant to be used in the beginning for checking whether the cluster is healthy, the hardware equipment is functional / supported (especially for the eNBs)... while the second should be tested once some know-how has already been acquired.
+At the moment, two example descriptors are provided in the [k8s repository](https://github.com/lightedge/k8s): a minimal and an extended one; the first is meant to be used in the beginning for checking whether the cluster is healthy, the hardware equipment is functional / supported (especially for the eNBs)... while the second should be tested once some know-how has already been acquired.
 The minimal descriptor, as the name suggests, lacks of several features, including:
 - IPSec, thus the UPF, UPF Load Balancer and UPF Agent
 - Persistent storage, in any form
 - Some parameters provided to pods in order to customize and add feature / improvements to the deployment
 
 Once the minimal descriptor has been successfully instantiated, and an UE has managed to connect and reaches the lab network / the Internet, it is possible to move to the extended descriptor.
-
-# Deploying an Nginx MEC Application
-
-* Describe how to deploy the app
-* Describe how to use the UPF service GUI
-* Show how to see the latency improvement
-
-# MQTT Broker
-
-* Describe why this is needed
-* Show how to access the messages published by the UPF Service
-* Show the Sample MQTTSubscriberService application and its GUI
-

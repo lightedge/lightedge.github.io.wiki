@@ -3,7 +3,7 @@
 **Getting Started**
 * [Introduction](Introduction)
 
-**Bump in the Wire**
+**Bump in the Wire PODs**
 * [eNB](eNB)
 * [EPC](EPC)
 * [UPF](UPF)

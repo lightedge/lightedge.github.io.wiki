@@ -2,6 +2,7 @@
 1. [Introduction](#introduction)
 2. [Hardware pre-requisites](#hw_pre_requisites)
 3. [Software pre-requisites](#sw_pre_requisites)
+4. [Conclusions](#conclusions)
 
 # <a name="introduction"/> Introduction
 
@@ -32,3 +33,7 @@ If you want to use the bump-in-the-wire feature (not recommended) there are two 
    sudo systemctl stop apparmor
    sudo systemctl disable apparmor
    ```
+
+# <a name="conclusions"/> Conclusions
+
+At this point, you know which are the pre-requisites to run LightEdge. In the next section, we will see how to deploy a two-node Kubernetes cluster from scratch.

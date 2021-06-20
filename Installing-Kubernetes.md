@@ -4,7 +4,7 @@
 3. [Install Kubernetes](#install_kubernetes)
 4. [Disable Swap](#disable_swap)
 5. [Set hostname](#set_hostnames)
-6. [Initialize master node](#initialize_master)
+6. [Initialize the master node](#initialize_master)
 7. [Conclusions](#conclusions)
 7. [Conclusions](#conclusions)
 7. [Conclusions](#conclusions)

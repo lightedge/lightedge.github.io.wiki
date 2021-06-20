@@ -91,11 +91,11 @@ The next step is to deploy a pod network. The pod network is used for communicat
 
     kubectl apply -f https://docs.projectcalico.org/v3.19/manifests/calico.yaml
 
-Depending on your environment, it may take just a few seconds or a minute to bring the entire flannel network up. You can use the kubectl command to confirm that everything is up and ready:
+Depending on your environment, it may take just a few seconds or a minute to bring the entire network up. You can use the kubectl command to confirm that everything is up and ready:
 
     kubectl get pods --all-namespaces
 
-When all of the STATUS columns shows 'Running,' it's an indication that everything is finished deploying and good to go.
+When all of the STATUS columns show 'Running' then the Pod network has been deployed.
 
 # <a name="joint_cluster"/> Joint the cluster (workers-only)
 

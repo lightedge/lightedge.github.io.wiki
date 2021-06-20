@@ -1,7 +1,7 @@
 [Home](.)
 
-**Getting Started**
-* [Introduction](Introduction)
+**Deploying LightEdge**
+* [Pre-requisites](Pre-requisites)
 
 **Bump in the Wire PODs**
 * [eNB](eNB)

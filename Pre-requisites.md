@@ -6,16 +6,16 @@
 
 # <a name="introduction"/> Introduction
 
-This section just describes the hardware and software pre-requisites to run LightEdge.
+This section just describes the hardware and software pre-requisites to run LightEdge. 
 
 # <a name="hw_pre_requisites"/> Hardware pre-requisites
 
 In principle, the whole deployment could be performed on a single-node Kubernetes cluster with a USRP board attached, however, it is not the recommended approach, consequently it is out of the scope of this guide.
 
 The Kubernetes cluster considered for this deployment is composed of three nodes:
-- Master: the node which contains the Kubernetes master
-- Cloud: the node where the entire platform will be deployed (except for the eNB)
-- BaseStation: the node with a USRP board that where the eNB will be deployed 
+- master: the node which contains the Kubernetes master
+- cloud: the node where the entire platform will be deployed (except for the eNodeB)
+- ran: the node with a USRP B210 where the eNodeB will be deployed 
 
 This configuration has been tested in a lab where each of these nodes is powered by an x86-64 CPU-based Intel NUC. At the moment, the necessary docker images are only available for this architecture. From the networking perspective, there are no particular requirements: a regular switch has been used for providing connectivity among the nodes
 

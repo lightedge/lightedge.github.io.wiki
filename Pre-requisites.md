@@ -5,6 +5,8 @@
 
 # <a name="introduction"/> Introduction
 
+This section just describes the hardware and software pre-requisites to run LightEdge.
+
 # <a name="hw_pre_requisites"/> Hardware pre-requisites
 
 In principle, the whole deployment could be performed on a single-node Kubernetes cluster with a USRP board attached, however, it is not the recommended approach, consequently it is out of the scope of this guide.

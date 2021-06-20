@@ -1,10 +1,12 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Install Docker](#install_docker)
+2. [Install Kubernetes](#install_kubernetes)
+2. [Disable Swap](#disable_swap)
 
 # <a name="introduction"/> Introduction
 
-This section describes how to create-net a Kubernetes cluster composed of one master node and two worker nodes. We assume that all of these done are running Ubuntu 20.04 Focal Fossa. The master node can be identified with its hostname `master` while the two worker nodes will have has hostname `node1` and `node2`.
+This section describes how to create-net a Kubernetes cluster composed of one master node and two worker nodes. We assume that all of these done are running Ubuntu 20.04 Focal Fossa. The master node can be identified with its hostname `master` while the two worker nodes will have has hostname `worker1` and `worker2`.
 
 # <a name="install_docker"/> Install Docker (master and worker nodes)
 
@@ -47,3 +49,64 @@ That command will disable swap memory until your systems reboot, to make this ch
     sudo vi /etc/fstab
 
 Inside this file, comment out the /swapfile line by preceding it with a # symbol. Then, close this file and save the changes.
+
+# <a name="set_hostnames"/> Set Hostnames (master and worker nodes)
+
+Next, ensure that all of your nodes have a unique hostname. In our scenario, we're using the hostnames `master` and `worker1` and `worker2` to differentiate our hosts and identify their roles. Use the following command if you need to change your hostnames:
+  
+    sudo hostnamectl set-hostname master
+
+And on the worker nodes:
+
+    sudo hostnamectl set-hostname worker1
+
+and
+
+    sudo hostnamectl set-hostname worker2
+
+You won't notice the hostname changes in the terminal until you open a new one. 
+
+# <a name="initialize_master"/> Initialized the master node (master-only)
+
+Now we're ready to initialize the Kubernetes master node. To do so, enter the following command on your master node:
+
+    sudo kubeadm init
+
+The Kubernetes master node has now been initialized. The output gives us a kubeadm join command that we will need to use later to join our worker node(s) to the master node. So, take note of this command for later.
+
+The output from above also advises us to run several commands as a regular user to start using the Kubernetes cluster. Run those three commands on the master node:
+
+    mkdir -p $HOME/.kube
+    sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+# <a name="deploy_pod_network"/> Deploy a Pod network (master-only)
+
+The next step is to deploy a pod network. The pod network is used for communication between hosts and is necessary for the Kubernetes cluster to function properly. For this, we will use the Calico pod network. Issue the following two commands on the master node:
+
+    kubectl apply -f https://docs.projectcalico.org/v3.19/manifests/calico.yaml
+
+Depending on your environment, it may take just a few seconds or a minute to bring the entire flannel network up. You can use the kubectl command to confirm that everything is up and ready:
+
+    kubectl get pods --all-namespaces
+
+When all of the STATUS columns shows 'Running,' it's an indication that everything is finished deploying and good to go.
+
+# <a name="joint_cluster"/> Joint the cluster (workers-only)
+
+Now our cluster is ready to have the worker nodes join. Use the kubeadm join command retrieved earlier from the Kubernetes master node initialization output to join your Kubernetes cluster:
+
+    kubeadm join 192.168.1.7:6443 --token 8bfp39.fye7qcfpqap6zlb4 \
+    --discovery-token-ca-cert-hash sha256:bed9ff81d4d0fb6e3300c27ce3ea7db39b2c42faa06610dea119c240ddcace82
+
+Back on your Kubernetes master node, confirm that the workers are now part of our Kubernetes cluster with this command:
+
+    kubectl get nodes
+
+This should produce an output similar to the following
+
+# <a name="conclusions"/> Conclusions
+
+At this point, you should have a healthy Kubernetes cluster ready to be used for deploying your mobile network and then LightEdge. In the next section, we will perform some basic configurations to the cluster prior to starting deploying the mobile network.
+
+

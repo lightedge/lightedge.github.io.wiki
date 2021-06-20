@@ -12,3 +12,12 @@ Both master and worker nodes will need to have Docker installed on them, as Kube
 
     sudo apt update
     sudo apt install docker.io
+
+Once Docker has finished installing, use the following commands to start the service and to make sure it starts automatically after each reboot:
+
+    sudo systemctl start docker
+    sudo systemctl enable docker
+
+# <a name="install_kubernetes"/> Install Kubernetes
+
+

@@ -71,7 +71,7 @@ and
 
 You won't notice the hostname changes in the terminal until you open a new one. 
 
-# <a name="initialize_master"/> Initialized the master node (master-only)
+# <a name="initialize_master"/> Initialize the master node (master-only)
 
 Now we're ready to initialize the Kubernetes master node. To do so, enter the following command on your master node:
 

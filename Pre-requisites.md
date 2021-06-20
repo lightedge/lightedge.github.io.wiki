@@ -18,7 +18,7 @@ The Kubernetes cluster considered for this deployment is composed of three nodes
 
 This configuration has been tested in a lab where each of these nodes is powered by an x86-64 CPU-based Intel NUC. At the moment, the necessary docker images are only available for this architecture. From the networking perspective, there are no particular requirements: a regular switch has been used for providing connectivity among the nodes
 
-## <a name="sw_pre_requisites"/> Software pre-requisites
+# <a name="sw_pre_requisites"/> Software pre-requisites
 
 Ubuntu 20.04 has been used as the operating system for all the nodes, Kubernetes is at 1.17 version, and Flannel has been used as CNI. In principle, there should not be any problems in running LightEdge on different OSs / Kubernetes versions / CNIs
 

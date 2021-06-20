@@ -6,7 +6,9 @@ LightEdge consists of the following components:
 * lightedge-rniservice-mananger, the microservice implementing the Radio Network Information Service (RNIS). Together with [5G-EmPOWER](http://5g-empower.github.io) it allows MEC apps to obtain information about the RAN.
 * lightedge-upfservice-manager, the UPF microservice in charge of implementing the bump-in-the-wire feature. This has also the following dependencies: `lightedge-upfservice-agent`, `upflib`, and `lightedge-upfservice`
 
-This wiki contains all the necessary documentation to deploy and use LightEdge. In particular, it has the following sections:
+This wiki contains all the necessary documentation to deploy and use LightEdge. The documentation assumes that you want to deploy a fully working mobile network using srsRAN and Open5GS and use LightEdge to provide MEC services as well as to deploy MEC applications.
+
+This wiki has the following sections:
 
 1. Deploying LightEdge, this section describes the entire process of deploying LightEdge starting from the deployment and configuration of a three-node Kubernetes cluster. The section has the following subsections:
 

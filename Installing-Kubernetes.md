@@ -11,7 +11,7 @@
 
 # <a name="introduction"/> Introduction
 
-This section describes how to create-net a Kubernetes cluster composed of one master node and two worker nodes. We assume that all of these done are running Ubuntu 20.04 Focal Fossa. The master node can be identified with its hostname `master` while the two worker nodes will have has hostname `worker1` and `worker2`.
+This section describes how to create-net a Kubernetes cluster composed of one master node and two worker nodes. We assume that all of these nodes are running Ubuntu 20.04 Focal Fossa. The master node can be identified with its hostname `master` while the two worker nodes will have as hostnames `worker1` and `worker2`.
 
 # <a name="install_docker"/> Install Docker (master and worker nodes)
 

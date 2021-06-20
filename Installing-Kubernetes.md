@@ -101,7 +101,7 @@ When all of the STATUS columns show 'Running' then the Pod network has been depl
 
 Now our cluster is ready to have the worker nodes join. Use the kubeadm join command retrieved earlier from the Kubernetes master node initialization output to join your Kubernetes cluster:
 
-    kubeadm join 192.168.1.7:6443 --token 8bfp39.fye7qcfpqap6zlb4 \
+    sudo kubeadm join 192.168.1.7:6443 --token 8bfp39.fye7qcfpqap6zlb4 \
     --discovery-token-ca-cert-hash sha256:bed9ff81d4d0fb6e3300c27ce3ea7db39b2c42faa06610dea119c240ddcace82
 
 Back on your Kubernetes master node, confirm that the workers are now part of our Kubernetes cluster with this command:
@@ -109,6 +109,11 @@ Back on your Kubernetes master node, confirm that the workers are now part of ou
     kubectl get nodes
 
 This should produce an output similar to the following
+
+    NAME      STATUS   ROLES                  AGE   VERSION
+    master    Ready    control-plane,master   81m   v1.21.2 
+    worker1   Ready    <none>                 31s   v1.21.2
+    worker2   Ready    <none>                 15m   v1.21.2
 
 # <a name="conclusions"/> Conclusions
 

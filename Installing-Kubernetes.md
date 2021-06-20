@@ -112,6 +112,6 @@ This should produce an output similar to the following
 
 # <a name="conclusions"/> Conclusions
 
-At this point, you should have a healthy Kubernetes cluster ready to be used for deploying your mobile network and then LightEdge. In the next section, we will perform some basic configurations to the cluster prior to starting deploying the mobile network.
+At this point, you should have a Kubernetes cluster ready to be used for deploying LightEdge. In the next section, we will perform some basic configurations to the cluster prior to starting deploying the mobile network.
 
 

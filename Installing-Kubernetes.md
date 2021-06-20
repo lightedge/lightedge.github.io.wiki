@@ -5,9 +5,9 @@
 4. [Disable Swap](#disable_swap)
 5. [Set hostname](#set_hostnames)
 6. [Initialize the master node](#initialize_master)
-7. [Conclusions](#conclusions)
-7. [Conclusions](#conclusions)
-7. [Conclusions](#conclusions)
+7. [Deploy a Pod network](#deploy_pod_network)
+8. [Join the Cluster](#joint_cluster)
+9. [Conclusions](#conclusions)
 
 # <a name="introduction"/> Introduction
 

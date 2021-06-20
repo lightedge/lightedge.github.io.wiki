@@ -1,8 +1,11 @@
 # Table of Contents
 1. [Introduction](#introduction)
 2. [Install Docker](#install_docker)
-2. [Install Kubernetes](#install_kubernetes)
-2. [Disable Swap](#disable_swap)
+3. [Install Kubernetes](#install_kubernetes)
+4. [Disable Swap](#disable_swap)
+5. [Set hostname](#set_hostnames)
+6. [Disable Swap](#disable_swap)
+7. [Conclusions](#conclusions)
 
 # <a name="introduction"/> Introduction
 

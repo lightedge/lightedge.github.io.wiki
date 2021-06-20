@@ -10,5 +10,5 @@ This section describes how to create-net a Kubernetes cluster composed of one ma
 
 Both master and worker nodes will need to have Docker installed on them, as Kubernetes relies on it.
 
-  sudo apt update
-  sudo apt install docker.io
+    sudo apt update
+    sudo apt install docker.io

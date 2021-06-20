@@ -9,6 +9,11 @@ LightEdge consists of the following components:
 This wiki contains all the necessary documentation to deploy and use LightEdge. In particular, it has the following sections:
 
 1. Deploying LightEdge, this section describes the entire process of deploying LightEdge starting from the deployment and configuration of a three-node Kubernetes cluster. The section has the following subsections:
-    1. [Pre-requisites](Pre-requisites)
+
+    1. [Pre-requisites](Pre-requisites), the hardware and software pre-requisites to run LightEdge
+
+    2. [Installing Kubernetes](Installing-Kubernetes), how to install a complete Kubernetes cluster
+
+    3. [Configuring the cluster](Configure-Cluster), how to configure the cluster to run LightEdge
 
 LightEdge has been created by [Roberto Riggio](https://www.robertoriggio.net/).

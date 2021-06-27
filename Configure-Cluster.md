@@ -9,20 +9,20 @@ This section describes how to configure the Kubernetes cluster you just deployed
 
 # <a name="node_aliases"/> Assigning node aliases
 
-The srsRAN eNodeB we will later deploy in this guide requires and USRP B210 board as RF frontend in order to start. This means that we cannot let Kubernetes schedule the srsRAN eNodeB container on any node.
+The srsRAN eNodeB we will later deploy in this guide requires a USRP B210 board as RF frontend in order to start. This means that we cannot let Kubernetes schedule the srsRAN eNodeB container on any node.
 
 We will then label the two worker nodes in the network in order to be able to distinguish among them when deploying our pods. In particular, we distinguish between:
 
-1. A `cloud` node where all the components used in this guide will be deployed
+1. One `core` node where all the components used in this guide will be deployed. We will label this node as `core`.
 
-2. A `ran` node where the srsRAN eNodeB will be deployed
+2. One or more `ran` nodes where the srsRAN eNodeB(s) will be deployed. We will label these nodes as `enbX`.
 
 You can implement this by running on the master node the following commands 
 
-    kubectl label nodes worker1 alias=cloud
-    kubectl label nodes worker2 alias=ran
+    kubectl label nodes worker1 alias=core
+    kubectl label nodes worker2 alias=enb1
 
-This assumes that the USRP B210 has been connected to the node `worker1`.
+This assumes that the USRP B210 has been connected to the node `worker2`. 
 
 # <a name="conclusions"/> Conclusions
 

@@ -10,11 +10,27 @@ This section describes how to run a minimal configuration consisting of just a s
 
 # <a name="download"/> Downloading the descriptor
 
-Download the minimal YAML configuration file from the repository:
+Download the minimal YAML configuration file from the repository in any directory on the cluster master node:
 
-    https://raw.githubusercontent.com/lightedge/k8s/main/minimal.yaml
+    wget https://raw.githubusercontent.com/lightedge/k8s/main/minimal.yaml
 
 # <a name="execute"/> Executing the descriptor
+
+Apply the configuration using the `apply' command:
+
+    kubectl apply -f minimal.yaml
+
+This will deploy 2 PODs:
+
+* epc, containing 4 containers: open5gs, open5gs-webui, mongodb, and mongo-express. 
+* srsenb, containing a single container: srsenb
+
+The configuration also exposes two services:
+
+* epc-mongo-express-service, this exposes the mongo express web dashboard you can use to query the content of the MongoDB database
+* epc-open5gs-webui-service, this is the Open5GS web UI you can use to add new subscribers (i.e. SIMs) to the Open5GS configuration
+
+After waiting a few minutes your 4G network should be up and running and you should be able to see the network `Open5GS' on the UE. Please notice that for this to be possible the UE must have a SIM that has been configured to connect to the just deployed network. The PLMNID used in the default configuration is 222/93. The SIM IMSI, Key, and OPC values must also be configured accordingly. The APN has been set to 5glab.
 
 # <a name="conclusions"/> Conclusions
 

@@ -18,4 +18,6 @@ This wiki has the following sections:
 
     3. [Configuring the cluster](Configure-Cluster), how to configure the cluster to run LightEdge
 
+    4. [Running the minimal version](Run-Minimal), how to run just a minimal configuration with just 4G connectivity
+
 LightEdge has been created by [Roberto Riggio](https://www.robertoriggio.net/).

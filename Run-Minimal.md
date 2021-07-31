@@ -12,7 +12,7 @@ This section describes how to run a minimal configuration consisting of just a s
 
 Download the minimal YAML configuration file from the repository:
 
-  https://raw.githubusercontent.com/lightedge/k8s/main/minimal.yaml
+    https://raw.githubusercontent.com/lightedge/k8s/main/minimal.yaml
 
 # <a name="execute"/> Executing the descriptor
 
